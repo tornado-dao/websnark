@@ -544,10 +544,12 @@ class Groth16 {
             window.crypto.getRandomValues(rnd);
             this.putBin(ps, rnd);
         } else {
-            const br = NodeCrypto.randomBytes(32);
-            this.putBin(pr, br);
-            const bs = NodeCrypto.randomBytes(32);
-            this.putBin(ps, bs);
+            // putBin() copies a Buffer into the Uint32Array byte by byte, so fill rnd like in browser
+            NodeCrypto.randomFillSync(rnd);
+            this.putBin(pr, rnd);
+
+            NodeCrypto.randomFillSync(rnd);
+            this.putBin(ps, rnd);
         }
 
         /// Uncoment it to debug and check it works
